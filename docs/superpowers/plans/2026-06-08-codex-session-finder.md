@@ -162,7 +162,6 @@ localhost React UI
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
-    "@eslint/eslintrc": "^3.3.3",
     "@types/node": "^25.0.0",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
@@ -220,20 +219,15 @@ export default nextConfig;
 - [ ] **Step 4: Create `eslint.config.mjs`**
 
 ```js
-import { dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-import { FlatCompat } from "@eslint/eslintrc";
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-const compat = new FlatCompat({ baseDirectory: __dirname });
-
-export default [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
-  {
-    ignores: [".next/**", "node_modules/**", "test-results/**", "playwright-report/**"],
-  },
-];
+export default defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  globalIgnores([".next/**", "node_modules/**", "test-results/**", "playwright-report/**"]),
+]);
 ```
 
 - [ ] **Step 5: Create `vitest.config.ts`**
