@@ -15,4 +15,10 @@ describe("resolveCodexPaths", () => {
     const paths = resolveCodexPaths({ HOME: "/Users/example" });
     expect(paths.codexHome).toBe("/Users/example/.codex");
   });
+
+  it("allows overriding the cache directory", () => {
+    const paths = resolveCodexPaths({ HOME: "/Users/example", CODEX_SESSION_FINDER_CACHE_DIR: "/tmp/session-finder-cache" });
+    expect(paths.cacheDir).toBe("/tmp/session-finder-cache");
+    expect(paths.cacheFile).toBe("/tmp/session-finder-cache/index.json");
+  });
 });

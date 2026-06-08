@@ -24,6 +24,28 @@ npm run dev
 
 The dev server binds to `127.0.0.1:32117`.
 
+## Usage
+
+```fish
+npm install
+npm run build
+npm run start
+```
+
+For local development:
+
+```fish
+npm run dev
+```
+
+For the CLI launcher:
+
+```fish
+./bin/codex-session-finder.js
+```
+
+The app is read-only against Codex data and binds to `127.0.0.1` by default.
+
 ## Implementation Plan
 
 - [Superpowers implementation plan](docs/superpowers/plans/2026-06-08-codex-session-finder.md)

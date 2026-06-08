@@ -16,7 +16,7 @@ export async function loadOrBuildIndex(paths: CodexPaths): Promise<IndexPayload>
   try {
     const raw = await fs.readFile(paths.cacheFile, "utf8");
     const payload = JSON.parse(raw) as IndexPayload;
-    if (payload.version === 1) return payload;
+    if (payload.version === 1 && payload.diagnostics.codexHome === paths.codexHome && payload.diagnostics.cachePath === paths.cacheFile) return payload;
   } catch {
     return buildIndex(paths);
   }

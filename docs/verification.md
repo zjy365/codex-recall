@@ -44,4 +44,5 @@ For each sample:
 - The app binds to `127.0.0.1`.
 - Normal usage does not write to `~/.codex`.
 - Cache writes go under `~/Library/Application Support/codex-session-finder/index.json`.
+- Tests can isolate cache with `CODEX_SESSION_FINDER_CACHE_DIR`.
 - Diagnostics show DB, session index, active JSONL, archived JSONL, merged sessions, parse failures, and indexed time.
