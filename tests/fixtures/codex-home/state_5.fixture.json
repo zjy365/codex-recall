@@ -1,0 +1,24 @@
+[
+  {
+    "id": "thread-111",
+    "rollout_path": "/fixture/sessions/2026/06/08/rollout-sell-course-111.jsonl",
+    "created_at_ms": 1791187200000,
+    "updated_at_ms": 1791190800000,
+    "cwd": "/Users/jingyang/work/flowmote",
+    "title": "卖课与 Vibe Coding 人设",
+    "archived": 0,
+    "first_user_message": "我们之前讨论卖课的事情吧",
+    "preview": "卖课 / Vibe Coding persona"
+  },
+  {
+    "id": "thread-222",
+    "rollout_path": "/fixture/archived_sessions/rollout-sidebar-222.jsonl",
+    "created_at_ms": 1791100800000,
+    "updated_at_ms": 1791104400000,
+    "cwd": "/Users/jingyang/Documents/Codex",
+    "title": "Codex sidebar session visibility",
+    "archived": 1,
+    "first_user_message": "codex app 在这个方面是有缺陷的",
+    "preview": "sidebar search not loading older sessions"
+  }
+]
