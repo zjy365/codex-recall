@@ -4,7 +4,7 @@ export default defineConfig({
   testDir: "tests/e2e",
   timeout: 30_000,
   webServer: {
-    command: "npm run dev",
+    command: "CODEX_HOME=tests/fixtures/codex-home npm run dev",
     url: "http://127.0.0.1:32117",
     reuseExistingServer: true,
   },
