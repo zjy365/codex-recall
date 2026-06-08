@@ -65,7 +65,8 @@ localhost React UI
 
 - `package.json`: scripts, dependencies, bin entry.
 - `tsconfig.json`: TypeScript settings.
-- `next.config.ts`: Next config.
+- `.gitignore`: generated artifact exclusions.
+- `next.config.ts`: Next config with project-local Turbopack root.
 - `eslint.config.mjs`: lint config.
 - `vitest.config.ts`: unit test config.
 - `playwright.config.ts`: browser verification config.
@@ -122,6 +123,7 @@ localhost React UI
 
 **Files:**
 - Create: `package.json`
+- Create: `.gitignore`
 - Create: `tsconfig.json`
 - Create: `next.config.ts`
 - Create: `eslint.config.mjs`
@@ -207,6 +209,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  turbopack: {
+    root: __dirname,
+  },
 };
 
 export default nextConfig;
@@ -547,7 +552,7 @@ Compiled successfully
 - [ ] **Step 12: Commit**
 
 ```fish
-git add package.json package-lock.json tsconfig.json next.config.ts eslint.config.mjs vitest.config.ts playwright.config.ts app/layout.tsx app/globals.css README.md
+git add .gitignore package.json package-lock.json tsconfig.json next.config.ts eslint.config.mjs vitest.config.ts playwright.config.ts app/layout.tsx app/globals.css README.md
 git commit -m "chore: scaffold codex session finder"
 ```
 

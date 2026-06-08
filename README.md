@@ -15,6 +15,19 @@ Build this as a lightweight localhost web UI, not as a TUI, skill-only workflow,
 
 The v1 should be read-only against local Codex state and focus on one job: make forgotten sessions discoverable by project, time, title, message content, file paths, commands, and thread metadata.
 
+## Development
+
+```fish
+npm install
+npm run dev
+```
+
+The dev server binds to `127.0.0.1:32117`.
+
+## Implementation Plan
+
+- [Superpowers implementation plan](docs/superpowers/plans/2026-06-08-codex-session-finder.md)
+
 ## Next Documents
 
 1. Execute the implementation plan.
