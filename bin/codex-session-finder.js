@@ -5,7 +5,7 @@ const net = require("node:net");
 const path = require("node:path");
 
 const host = "127.0.0.1";
-const preferredPort = Number(process.env.CODEX_SESSION_FINDER_PORT || 32117);
+const preferredPort = Number(process.env.CODEX_RECALL_PORT || process.env.CODEX_SESSION_FINDER_PORT || 32117);
 
 function isFree(port) {
   return new Promise((resolve) => {
@@ -26,14 +26,23 @@ async function pickPort(start) {
 async function main() {
   const port = await pickPort(preferredPort);
   const root = path.resolve(__dirname, "..");
-  const nextBin = path.join(root, "node_modules", ".bin", "next");
-  const mode = fs.existsSync(path.join(root, ".next", "BUILD_ID")) ? "start" : "dev";
-  const child = spawn(nextBin, [mode, "-H", host, "-p", String(port)], {
+  const nextBin = require.resolve("next/dist/bin/next", { paths: [root, process.cwd()] });
+  const buildId = path.join(root, ".next", "BUILD_ID");
+
+  if (!fs.existsSync(buildId)) {
+    throw new Error("Codex Recall is missing its production build. Run `npm run build` in the package before using the CLI.");
+  }
+
+  const child = spawn(process.execPath, [nextBin, "start", "-H", host, "-p", String(port)], {
     cwd: root,
     stdio: "inherit",
     env: process.env,
   });
-  console.log(`Codex Session Finder: http://${host}:${port}`);
+  console.log(`Codex Recall: http://${host}:${port}`);
+  child.on("error", (error) => {
+    console.error(error.message);
+    process.exit(1);
+  });
   child.on("exit", (code) => process.exit(code || 0));
 }
 

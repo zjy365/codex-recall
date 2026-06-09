@@ -12,11 +12,26 @@ export type BuildIndexOverrides = {
   threadRows?: RawThreadRecord[];
 };
 
+export type SearchSessionsOptions = {
+  limit?: number;
+};
+
+const DEFAULT_SEARCH_LIMIT = 100;
+const MAX_SEARCH_LIMIT = 500;
+
+let memoryCache: { key: string; payload: IndexPayload } | null = null;
+
 export async function loadOrBuildIndex(paths: CodexPaths): Promise<IndexPayload> {
+  const key = cacheKey(paths);
+  if (memoryCache?.key === key) return memoryCache.payload;
+
   try {
     const raw = await fs.readFile(paths.cacheFile, "utf8");
     const payload = JSON.parse(raw) as IndexPayload;
-    if (payload.version === 1 && payload.diagnostics.codexHome === paths.codexHome && payload.diagnostics.cachePath === paths.cacheFile) return payload;
+    if (isValidCachePayload(payload, paths)) {
+      memoryCache = { key, payload };
+      return payload;
+    }
   } catch {
     return buildIndex(paths);
   }
@@ -61,11 +76,13 @@ export async function buildIndex(paths: CodexPaths, overrides: BuildIndexOverrid
     sessions,
   };
   await fs.writeFile(paths.cacheFile, JSON.stringify(payload, null, 2));
+  memoryCache = { key: cacheKey(paths), payload };
   return payload;
 }
 
-export function searchSessions(payload: IndexPayload, filters: SearchFilters): SessionSearchResult[] {
+export function searchSessions(payload: IndexPayload, filters: SearchFilters, options: SearchSessionsOptions = {}): SessionSearchResult[] {
   const query = filters.query.trim().toLowerCase();
+  const limit = normalizeLimit(options.limit);
   return payload.sessions
     .filter((session) => {
       if (filters.cwd && session.cwd !== filters.cwd) return false;
@@ -89,5 +106,35 @@ export function searchSessions(payload: IndexPayload, filters: SearchFilters): S
     .sort((a, b) => {
       if (query && b.score !== a.score) return b.score - a.score;
       return new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime();
-    });
+    })
+    .slice(0, limit);
+}
+
+export function getSessionById(payload: IndexPayload, id: string) {
+  return payload.sessions.find((candidate) => candidate.threadId === id) || null;
+}
+
+export function countSearchMatches(payload: IndexPayload, filters: SearchFilters): number {
+  const query = filters.query.trim().toLowerCase();
+  return payload.sessions.reduce((count, session) => {
+    if (filters.cwd && session.cwd !== filters.cwd) return count;
+    if (filters.archived === "active" && session.archived) return count;
+    if (filters.archived === "archived" && !session.archived) return count;
+    if (filters.timeBucket !== "all" && getTimeBucket(session.updatedAt) !== filters.timeBucket) return count;
+    if (query && !session.searchableText.toLowerCase().includes(query)) return count;
+    return count + 1;
+  }, 0);
+}
+
+function cacheKey(paths: CodexPaths): string {
+  return `${paths.codexHome}\n${paths.cacheFile}`;
+}
+
+function isValidCachePayload(payload: IndexPayload, paths: CodexPaths): boolean {
+  return payload.version === 1 && payload.diagnostics.codexHome === paths.codexHome && payload.diagnostics.cachePath === paths.cacheFile;
+}
+
+function normalizeLimit(value: number | undefined): number {
+  if (typeof value !== "number" || !Number.isFinite(value)) return DEFAULT_SEARCH_LIMIT;
+  return Math.min(MAX_SEARCH_LIMIT, Math.max(1, Math.floor(value)));
 }

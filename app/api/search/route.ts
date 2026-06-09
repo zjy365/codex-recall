@@ -1,5 +1,5 @@
 import { resolveCodexPaths } from "@/lib/server/codex-paths";
-import { loadOrBuildIndex, searchSessions } from "@/lib/server/search-index";
+import { countSearchMatches, loadOrBuildIndex, searchSessions } from "@/lib/server/search-index";
 import type { SearchFilters } from "@/lib/shared/types";
 
 export const runtime = "nodejs";
@@ -13,8 +13,14 @@ export async function GET(request: Request) {
     timeBucket: parseTimeBucket(url.searchParams.get("time")),
     archived: parseArchived(url.searchParams.get("archived")),
   };
+  const limit = parseLimit(url.searchParams.get("limit"));
   const payload = await loadOrBuildIndex(resolveCodexPaths());
-  return Response.json({ results: searchSessions(payload, filters), diagnostics: payload.diagnostics });
+  return Response.json({
+    results: searchSessions(payload, filters, { limit }),
+    totalResults: countSearchMatches(payload, filters),
+    limit,
+    diagnostics: payload.diagnostics,
+  });
 }
 
 function parseTimeBucket(value: string | null): SearchFilters["timeBucket"] {
@@ -25,4 +31,10 @@ function parseTimeBucket(value: string | null): SearchFilters["timeBucket"] {
 function parseArchived(value: string | null): SearchFilters["archived"] {
   if (value === "active" || value === "archived") return value;
   return "all";
+}
+
+function parseLimit(value: string | null): number {
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return 100;
+  return Math.min(500, Math.max(1, Math.floor(parsed)));
 }

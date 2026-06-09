@@ -92,6 +92,8 @@ export type SearchFilters = {
 
 export type SearchResponse = {
   results: SessionSearchResult[];
+  totalResults: number;
+  limit: number;
   diagnostics: Diagnostics;
 };
 

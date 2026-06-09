@@ -15,7 +15,7 @@ export type CodexPaths = {
 export function resolveCodexPaths(env: NodeJS.ProcessEnv = process.env): CodexPaths {
   const home = env.HOME || os.homedir();
   const codexHome = env.CODEX_HOME || path.join(home, ".codex");
-  const cacheDir = env.CODEX_SESSION_FINDER_CACHE_DIR || path.join(home, "Library", "Application Support", "codex-session-finder");
+  const cacheDir = env.CODEX_RECALL_CACHE_DIR || env.CODEX_SESSION_FINDER_CACHE_DIR || path.join(home, "Library", "Application Support", "codex-recall");
   return {
     codexHome,
     stateDb: path.join(codexHome, "state_5.sqlite"),

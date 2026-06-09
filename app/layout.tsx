@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Codex Session Finder",
+  title: "Codex Recall",
   description: "Read-only local browser for Codex session history",
 };
 

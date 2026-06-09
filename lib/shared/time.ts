@@ -24,7 +24,8 @@ export function formatShortDate(iso: string | null): string {
   if (!iso) return "Unknown";
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "Unknown";
-  return date.toLocaleString(undefined, {
+  return date.toLocaleString("zh-CN", {
+    hour12: false,
     month: "short",
     day: "numeric",
     hour: "2-digit",

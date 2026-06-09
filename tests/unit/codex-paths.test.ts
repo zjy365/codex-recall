@@ -17,8 +17,13 @@ describe("resolveCodexPaths", () => {
   });
 
   it("allows overriding the cache directory", () => {
+    const paths = resolveCodexPaths({ HOME: "/Users/example", CODEX_RECALL_CACHE_DIR: "/tmp/codex-recall-cache" });
+    expect(paths.cacheDir).toBe("/tmp/codex-recall-cache");
+    expect(paths.cacheFile).toBe("/tmp/codex-recall-cache/index.json");
+  });
+
+  it("keeps the old cache override for compatibility", () => {
     const paths = resolveCodexPaths({ HOME: "/Users/example", CODEX_SESSION_FINDER_CACHE_DIR: "/tmp/session-finder-cache" });
     expect(paths.cacheDir).toBe("/tmp/session-finder-cache");
-    expect(paths.cacheFile).toBe("/tmp/session-finder-cache/index.json");
   });
 });

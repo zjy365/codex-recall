@@ -1,10 +1,47 @@
 {
-  "name": "codex-session-finder",
+  "name": "codex-recall",
   "version": "0.1.0",
-  "private": true,
   "description": "Localhost-only read-only browser for local Codex sessions.",
+  "license": "MIT",
+  "homepage": "https://github.com/zjy365/codex-recall#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zjy365/codex-recall.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zjy365/codex-recall/issues"
+  },
+  "keywords": [
+    "codex",
+    "openai-codex",
+    "session",
+    "history",
+    "search",
+    "localhost",
+    "cli"
+  ],
   "bin": {
-    "codex-session-finder": "bin/codex-session-finder.js"
+    "codex-recall": "bin/codex-recall.js"
+  },
+  "files": [
+    "app",
+    "bin",
+    "components",
+    "lib",
+    "public",
+    ".next/BUILD_ID",
+    ".next/*.json",
+    ".next/*.js",
+    ".next/server",
+    ".next/static",
+    "next.config.ts",
+    "package.json",
+    "postcss.config.mjs",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.11"
   },
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p 32117",
@@ -14,13 +51,22 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "npm run test && npm run build"
+    "pack:smoke": "node scripts/pack-smoke.mjs",
+    "check": "npm run lint && npm run test && npm run build && npm run test:e2e && npm run pack:smoke",
+    "release:beta": "npm run check && npm publish --tag beta --access public"
   },
   "dependencies": {
+    "@radix-ui/react-select": "^2.3.0",
+    "@tailwindcss/postcss": "^4.3.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "lucide-react": "^0.556.0",
     "next": "16.2.2",
+    "postcss": "^8.5.15",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "react-dom": "^19.2.4",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",

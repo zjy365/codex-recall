@@ -1,56 +1,113 @@
-# Codex Session Finder
+# Codex Recall
 
-Localhost-only Codex history browser for finding old local Codex sessions that the Codex App sidebar does not surface well.
+Find old Codex conversations that no longer show up clearly in the Codex Desktop sidebar.
 
-## Documents
+Codex Recall runs on your own machine, reads your local Codex history, and opens a small browser UI for searching and inspecting past sessions. It is useful when you remember a project, command, file path, topic, or rough phrase, but not the exact thread title.
 
-- [Chinese design notes](docs/codex-session-finder-design.zh.md)
-- [English design notes](docs/codex-session-finder-design.md)
-- [Chinese PRD](docs/codex-session-finder-prd.zh.md)
-- [Implementation plan](docs/superpowers/plans/2026-06-08-codex-session-finder.md)
+## What It Helps With
 
-## Current Decision
+- Find a past Codex thread by project folder.
+- Search old conversations by words, commands, file paths, or error messages.
+- Browse active and archived local sessions in one place.
+- Open a session detail page and inspect the transcript.
+- Copy the thread id, cwd, JSONL path, or title.
+- Download a transcript as plain text.
 
-Build this as a lightweight localhost web UI, not as a TUI, skill-only workflow, Codex plugin, mobile app, or remote bridge.
+Codex Recall is read-only. It does not resume, edit, delete, fork, wake, or repair Codex sessions.
 
-The v1 should be read-only against local Codex state and focus on one job: make forgotten sessions discoverable by project, time, title, message content, file paths, commands, and thread metadata.
+## Quick Start
+
+Run it with npx:
+
+```fish
+npx codex-recall@latest
+```
+
+Then open the local URL it prints, usually:
+
+```text
+http://127.0.0.1:32117
+```
+
+If you want to install it globally:
+
+```fish
+npm install -g codex-recall
+codex-recall
+```
+
+If the default port is busy, Codex Recall will try the next available port. You can also choose the starting port:
+
+```fish
+CODEX_RECALL_PORT=34000 codex-recall
+```
+
+## What You Can Search
+
+Codex Recall indexes local Codex session data and lets you search:
+
+- session titles
+- project paths / cwd
+- user messages
+- assistant messages
+- commands
+- file paths
+- thread ids
+- active and archived transcripts
+
+The UI also shows diagnostics so you can see whether Codex Recall found your database, session index, active transcripts, and archived transcripts.
+
+## Privacy And Safety
+
+Codex Recall stays local by default:
+
+- binds to `127.0.0.1`
+- does not upload your sessions
+- does not include telemetry
+- does not require API keys
+- does not write to `~/.codex`
+- does not modify Codex sessions
+
+It reads these local Codex files:
+
+- `~/.codex/state_5.sqlite`
+- `~/.codex/session_index.jsonl`
+- `~/.codex/sessions/**/*.jsonl`
+- `~/.codex/archived_sessions/**/*.jsonl`
+
+Your transcripts may contain private project details, file paths, prompts, commands, and copied output. Treat the local browser as sensitive even though it only runs on localhost.
+
+## Cache
+
+Codex Recall writes a separate search cache here:
+
+```text
+~/Library/Application Support/codex-recall/index.json
+```
+
+To clear the cache:
+
+```fish
+rm -rf ~/Library/Application\ Support/codex-recall
+```
+
+To use a different Codex home or cache directory:
+
+```fish
+CODEX_HOME=/path/to/.codex codex-recall
+CODEX_RECALL_CACHE_DIR=/tmp/codex-recall-cache codex-recall
+```
+
+## Notes
+
+Codex's local storage format is not a public stable API. If Codex changes how it stores local sessions, Codex Recall may need an update.
 
 ## Development
 
 ```fish
 npm install
-npm run dev
+npm run check
 ```
 
-The dev server binds to `127.0.0.1:32117`.
+`npm run check` runs lint, unit tests, build, browser tests, and an npm package smoke test.
 
-## Usage
-
-```fish
-npm install
-npm run build
-npm run start
-```
-
-For local development:
-
-```fish
-npm run dev
-```
-
-For the CLI launcher:
-
-```fish
-./bin/codex-session-finder.js
-```
-
-The app is read-only against Codex data and binds to `127.0.0.1` by default.
-
-## Implementation Plan
-
-- [Superpowers implementation plan](docs/superpowers/plans/2026-06-08-codex-session-finder.md)
-
-## Next Documents
-
-1. Execute the implementation plan.
-2. Run verification before treating the MVP as complete.
