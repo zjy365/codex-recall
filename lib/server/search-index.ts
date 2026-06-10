@@ -80,6 +80,12 @@ export async function buildIndex(paths: CodexPaths, overrides: BuildIndexOverrid
   return payload;
 }
 
+export function invalidateIndexCache(paths?: CodexPaths): void {
+  if (!paths || memoryCache?.key === cacheKey(paths)) {
+    memoryCache = null;
+  }
+}
+
 export function searchSessions(payload: IndexPayload, filters: SearchFilters, options: SearchSessionsOptions = {}): SessionSearchResult[] {
   const query = filters.query.trim().toLowerCase();
   const limit = normalizeLimit(options.limit);

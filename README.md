@@ -11,9 +11,11 @@ Codex Recall runs on your own machine, reads your local Codex history, and opens
 - Browse active and archived local sessions in one place.
 - Open a session detail page and inspect the transcript.
 - Copy the thread id, cwd, JSONL path, or title.
+- Copy a resume command for continuing a session from the terminal.
+- Experimentally restore an archived or old session toward the Codex App sidebar.
 - Download a transcript as plain text.
 
-Codex Recall is read-only. It does not resume, edit, delete, fork, wake, or repair Codex sessions.
+Codex Recall's search and browsing path is read-only. The optional experimental Restore visibility action writes to local Codex state after creating a backup, so use it only when you want to repair sidebar visibility for a specific session.
 
 ## Quick Start
 
@@ -65,8 +67,8 @@ Codex Recall stays local by default:
 - does not upload your sessions
 - does not include telemetry
 - does not require API keys
-- does not write to `~/.codex`
-- does not modify Codex sessions
+- does not write to `~/.codex` while searching or browsing
+- creates a local backup before the experimental Restore visibility action writes Codex state
 
 It reads these local Codex files:
 
@@ -74,6 +76,12 @@ It reads these local Codex files:
 - `~/.codex/session_index.jsonl`
 - `~/.codex/sessions/**/*.jsonl`
 - `~/.codex/archived_sessions/**/*.jsonl`
+
+The experimental Restore visibility action updates `~/.codex/state_5.sqlite` and `~/.codex/session_index.jsonl` for the selected thread. Preview does not write files. Each real restore creates a fresh timestamped backup under:
+
+```text
+~/Library/Application Support/codex-recall/backups
+```
 
 Your transcripts may contain private project details, file paths, prompts, commands, and copied output. Treat the local browser as sensitive even though it only runs on localhost.
 
@@ -110,4 +118,3 @@ npm run check
 ```
 
 `npm run check` runs lint, unit tests, build, browser tests, and an npm package smoke test.
-

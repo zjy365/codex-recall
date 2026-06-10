@@ -96,3 +96,34 @@ test("opens a dedicated session detail page from a search result", async ({ page
   await expect(page.getByRole("link", { name: "Back to search" })).toBeVisible();
   await expect(page.getByLabel("Session detail")).toBeVisible();
 });
+
+test("shows restart guidance after restore succeeds", async ({ page }) => {
+  await page.route("**/api/sessions/*/restore-sidebar", async (route) => {
+    await route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        ok: true,
+        mode: "restore",
+        changed: true,
+        backupDir: "/fixture/backup",
+        before: { archived: true, updatedAt: 1, updatedAtMs: 1000 },
+        after: { archived: false, updatedAt: 2, updatedAtMs: 2000 },
+        actions: ["run codex unarchive for the thread"],
+        warnings: [],
+      }),
+    });
+  });
+
+  await page.goto("/");
+  await page.getByLabel("Search sessions").fill("卖课");
+  await page.getByLabel("Search results").getByRole("link").first().click();
+  await expect(page).toHaveURL(/\/sessions\//);
+  const threadId = decodeURIComponent(new URL(page.url()).pathname.split("/").pop() || "");
+
+  await page.getByRole("button", { name: /Restore to sidebar/ }).click();
+
+  await expect(page.getByText("Restored")).toBeVisible();
+  await expect(page.getByText(/Restart Codex App/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open in Codex" })).toHaveCount(0);
+  expect(threadId).toBeTruthy();
+});
