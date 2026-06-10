@@ -1,6 +1,6 @@
 {
   "name": "codex-recall",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Localhost-only read-only browser for local Codex sessions.",
   "license": "MIT",
   "homepage": "https://github.com/zjy365/codex-recall#readme",
