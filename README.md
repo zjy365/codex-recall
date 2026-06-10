@@ -10,8 +10,8 @@ Codex Recall runs on your own machine, reads your local Codex history, and opens
 - Search old conversations by words, commands, file paths, or error messages.
 - Browse active and archived local sessions in one place.
 - Open a session detail page and inspect the transcript.
-- Copy the thread id, cwd, JSONL path, or title.
-- Copy a resume command for continuing a session from the terminal.
+- Inspect the thread id, cwd, JSONL path, sources, and transcript.
+- Copy a fish-friendly resume command for continuing a session from the terminal.
 - Experimentally restore an archived or old session toward the Codex App sidebar.
 - Download a transcript as plain text.
 
@@ -77,11 +77,13 @@ It reads these local Codex files:
 - `~/.codex/sessions/**/*.jsonl`
 - `~/.codex/archived_sessions/**/*.jsonl`
 
-The experimental Restore visibility action updates `~/.codex/state_5.sqlite` and `~/.codex/session_index.jsonl` for the selected thread. Preview does not write files. Each real restore creates a fresh timestamped backup under:
+The experimental Restore visibility action uses the local `codex unarchive` command when needed, updates `~/.codex/state_5.sqlite` and `~/.codex/session_index.jsonl` for the selected thread, and may move that thread's transcript from `~/.codex/archived_sessions` back to `~/.codex/sessions`. Preview does not write files. Each real restore creates a fresh timestamped backup under:
 
 ```text
 ~/Library/Application Support/codex-recall/backups
 ```
+
+After a successful restore, restart Codex App so its sidebar reloads local session state.
 
 Your transcripts may contain private project details, file paths, prompts, commands, and copied output. Treat the local browser as sensitive even though it only runs on localhost.
 
